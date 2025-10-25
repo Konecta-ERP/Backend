@@ -3,6 +3,9 @@ package com.konecta.hrservice.controller;
 import com.konecta.hrservice.dto.EmployeeDetailsDto;
 import com.konecta.hrservice.service.EmployeeService;
 import jakarta.persistence.EntityNotFoundException;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,11 +21,36 @@ public class EmployeeController {
   public EmployeeController(EmployeeService employeeService) {
     this.employeeService = employeeService;
   }
+
   @GetMapping("/{id}")
   public ResponseEntity<EmployeeDetailsDto> getEmployeeById(@PathVariable Integer id) {
     EmployeeDetailsDto employeeDetails = employeeService.getEmployeeDetailsById(id);
 
     return ResponseEntity.ok(employeeDetails);
+  }
+
+  @PostMapping
+  public ResponseEntity<EmployeeDetailsDto> createEmployee(@RequestBody CreateEmployeeRequestDto createDto) {
+    EmployeeDetailsDto newEmployee = employeeService.createEmployee(createDto);
+    return new ResponseEntity<>(newEmployee, HttpStatus.CREATED);
+  }
+
+  // GET /employees/search?name=John&department=Engineering&position=Manager
+  @GetMapping("/search")
+  public ResponseEntity<List<EmployeeDetailsDto>> searchEmployees(
+      @RequestParam(required = false) String name,
+      @RequestParam(required = false) String department,
+      @RequestParam(required = false) String position) {
+    List<EmployeeDetailsDto> employees = employeeService.searchEmployees(name, department, position);
+    return ResponseEntity.ok(employees);
+  }
+
+  @PatchMapping("/{id}")
+  public ResponseEntity<EmployeeDetailsDto> updateEmployee(
+      @PathVariable Integer id,
+      @RequestBody UpdateEmployeeRequestDto updateDto) {
+    EmployeeDetailsDto updatedEmployee = employeeService.updateEmployee(id, updateDto);
+    return ResponseEntity.ok(updatedEmployee);
   }
 
   // This is a simple exception handler. If the service throws
@@ -32,5 +60,14 @@ public class EmployeeController {
   @ResponseStatus(HttpStatus.NOT_FOUND)
   public ResponseEntity<String> handleNotFound(EntityNotFoundException ex) {
     return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+  }
+
+  // This is a simple exception handler. If the service throws
+  // IllegalArgumentException, this method will catch it and return
+  // a clean HTTP 400 BAD REQUEST response.
+  @ExceptionHandler(IllegalArgumentException.class)
+  @ResponseStatus(HttpStatus.BAD_REQUEST)
+  public ResponseEntity<String> handleBadRequest(IllegalArgumentException ex) {
+    return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
   }
 }
