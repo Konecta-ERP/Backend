@@ -1,4 +1,4 @@
-package com.konecta.hrservice.controller;
+package com.konecta.hrservice.dto;
 
 import lombok.Data;
 import java.math.BigDecimal;

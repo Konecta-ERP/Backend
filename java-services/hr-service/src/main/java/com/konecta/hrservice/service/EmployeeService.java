@@ -1,8 +1,8 @@
 package com.konecta.hrservice.service;
 
-import com.konecta.hrservice.controller.CreateEmployeeRequestDto;
-import com.konecta.hrservice.controller.UpdateEmployeeRequestDto;
+import com.konecta.hrservice.dto.CreateEmployeeRequestDto;
 import com.konecta.hrservice.dto.EmployeeDetailsDto;
+import com.konecta.hrservice.dto.UpdateEmployeeRequestDto;
 import com.konecta.hrservice.entity.Department;
 import com.konecta.hrservice.entity.Employee;
 import com.konecta.hrservice.entity.User;

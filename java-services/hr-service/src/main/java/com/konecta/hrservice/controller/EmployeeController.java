@@ -1,6 +1,8 @@
 package com.konecta.hrservice.controller;
 
+import com.konecta.hrservice.dto.CreateEmployeeRequestDto;
 import com.konecta.hrservice.dto.EmployeeDetailsDto;
+import com.konecta.hrservice.dto.UpdateEmployeeRequestDto;
 import com.konecta.hrservice.service.EmployeeService;
 import jakarta.persistence.EntityNotFoundException;
 
