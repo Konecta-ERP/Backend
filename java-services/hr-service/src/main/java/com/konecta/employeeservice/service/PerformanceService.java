@@ -1,5 +1,8 @@
 package com.konecta.employeeservice.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -50,6 +53,27 @@ public class PerformanceService {
     return convertToDto(savedGoal);
   }
 
+  @Transactional(readOnly = true)
+  public List<GoalDto> getGoalsForEmployee(Integer employeeId) {
+    if (!employeeRepository.existsById(employeeId)) {
+      throw new EntityNotFoundException("Employee not found with id: " + employeeId);
+    }
+
+    List<EmployeeGoal> goals = goalRepository.findByEmployeeId(employeeId);
+
+    return goals.stream()
+        .map(this::convertToDto)
+        .collect(Collectors.toList());
+  }
+
+  @Transactional
+  public void deleteGoal(Integer goalId) {
+    EmployeeGoal goal = goalRepository.findById(goalId)
+        .orElseThrow(() -> new EntityNotFoundException("Goal not found with id: " + goalId));
+
+    goalRepository.delete(goal);
+  }
+
   // --- FEEDBACK LOGIC ---
   @Transactional
   public FeedbackDto giveFeedback(Integer recipientId, CreateFeedbackDto dto) {
@@ -66,6 +90,27 @@ public class PerformanceService {
 
     PerformanceFeedback savedFeedback = feedbackRepository.save(feedback);
     return convertToDto(savedFeedback);
+  }
+
+  @Transactional(readOnly = true)
+  public List<FeedbackDto> getFeedbackForEmployee(Integer employeeId) {
+    if (!employeeRepository.existsById(employeeId)) {
+      throw new EntityNotFoundException("Employee (recipient) not found with id: " + employeeId);
+    }
+
+    List<PerformanceFeedback> feedbacks = feedbackRepository.findByRecipientId(employeeId);
+
+    return feedbacks.stream()
+        .map(this::convertToDto)
+        .collect(Collectors.toList());
+  }
+
+  @Transactional
+  public void deleteFeedback(Integer feedbackId) {
+    PerformanceFeedback feedback = feedbackRepository.findById(feedbackId)
+        .orElseThrow(() -> new EntityNotFoundException("Feedback not found with id: " + feedbackId));
+
+    feedbackRepository.delete(feedback);
   }
 
   // --- DTO Converters ---
