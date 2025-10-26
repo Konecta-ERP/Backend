@@ -10,19 +10,26 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.konecta.employeeservice.dto.CreateEmployeeRequestDto;
+import com.konecta.employeeservice.dto.CreateFeedbackDto;
+import com.konecta.employeeservice.dto.CreateGoalDto;
 import com.konecta.employeeservice.dto.EmployeeDetailsDto;
+import com.konecta.employeeservice.dto.FeedbackDto;
+import com.konecta.employeeservice.dto.GoalDto;
 import com.konecta.employeeservice.dto.UpdateEmployeeRequestDto;
 import com.konecta.employeeservice.service.EmployeeService;
+import com.konecta.employeeservice.service.PerformanceService;
 
 @RestController
 @RequestMapping("/employees")
 public class EmployeeController {
 
   private final EmployeeService employeeService;
+  private final PerformanceService performanceService;
 
   @Autowired
-  public EmployeeController(EmployeeService employeeService) {
+  public EmployeeController(EmployeeService employeeService, PerformanceService performanceService) {
     this.employeeService = employeeService;
+    this.performanceService = performanceService;
   }
 
   @GetMapping("/{id}")
@@ -54,6 +61,24 @@ public class EmployeeController {
       @RequestBody UpdateEmployeeRequestDto updateDto) {
     EmployeeDetailsDto updatedEmployee = employeeService.updateEmployee(id, updateDto);
     return ResponseEntity.ok(updatedEmployee);
+  }
+
+  @PostMapping("/{id}/goals")
+  public ResponseEntity<GoalDto> assignGoalToEmployee(
+      @PathVariable Integer id,
+      @RequestBody CreateGoalDto goalDto) {
+
+    GoalDto newGoal = performanceService.assignGoal(id, goalDto);
+    return new ResponseEntity<>(newGoal, HttpStatus.CREATED);
+  }
+
+  @PostMapping("/{id}/feedback")
+  public ResponseEntity<FeedbackDto> giveFeedbackToEmployee(
+      @PathVariable Integer id,
+      @RequestBody CreateFeedbackDto feedbackDto) {
+
+    FeedbackDto newFeedback = performanceService.giveFeedback(id, feedbackDto);
+    return new ResponseEntity<>(newFeedback, HttpStatus.CREATED);
   }
 
   // This is a simple exception handler. If the service throws

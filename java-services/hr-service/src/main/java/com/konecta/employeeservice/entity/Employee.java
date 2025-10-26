@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Set;
 
 @Entity
 @Table(name = "Employees")
@@ -38,4 +39,13 @@ public class Employee {
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "department_id")
   private Department department;
+
+  @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+  private Set<EmployeeGoal> goals;
+
+  @OneToMany(mappedBy = "recipient", cascade = CascadeType.ALL, orphanRemoval = true)
+  private Set<PerformanceFeedback> receivedFeedbacks;
+
+  @OneToMany(mappedBy = "giver", cascade = CascadeType.ALL, orphanRemoval = true)
+  private Set<PerformanceFeedback> givenFeedbacks;
 }
