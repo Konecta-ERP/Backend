@@ -1,4 +1,4 @@
-package com.konecta.hrservice.entity;
+package com.konecta.employeeservice.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;

@@ -1,4 +1,4 @@
-package com.konecta.hrservice.dto;
+package com.konecta.employeeservice.dto;
 
 import lombok.Data;
 

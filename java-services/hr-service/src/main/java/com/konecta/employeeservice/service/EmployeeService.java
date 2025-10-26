@@ -1,15 +1,4 @@
-package com.konecta.hrservice.service;
-
-import com.konecta.hrservice.dto.CreateEmployeeRequestDto;
-import com.konecta.hrservice.dto.EmployeeDetailsDto;
-import com.konecta.hrservice.dto.UpdateEmployeeRequestDto;
-import com.konecta.hrservice.entity.Department;
-import com.konecta.hrservice.entity.Employee;
-import com.konecta.hrservice.entity.User;
-import com.konecta.hrservice.repository.DepartmentRepository;
-import com.konecta.hrservice.repository.EmployeeRepository;
-import com.konecta.hrservice.repository.UserRepository;
-import com.konecta.hrservice.service.specification.EmployeeSpecification;
+package com.konecta.employeeservice.service;
 
 import jakarta.persistence.EntityNotFoundException;
 
@@ -20,6 +9,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.konecta.employeeservice.dto.CreateEmployeeRequestDto;
+import com.konecta.employeeservice.dto.EmployeeDetailsDto;
+import com.konecta.employeeservice.dto.UpdateEmployeeRequestDto;
+import com.konecta.employeeservice.entity.Department;
+import com.konecta.employeeservice.entity.Employee;
+import com.konecta.employeeservice.entity.User;
+import com.konecta.employeeservice.repository.DepartmentRepository;
+import com.konecta.employeeservice.repository.EmployeeRepository;
+import com.konecta.employeeservice.repository.UserRepository;
+import com.konecta.employeeservice.service.specification.EmployeeSpecification;
 
 @Service
 public class EmployeeService {

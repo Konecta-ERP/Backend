@@ -1,9 +1,10 @@
-package com.konecta.hrservice.repository;
+package com.konecta.employeeservice.repository;
 
-import com.konecta.hrservice.entity.Employee;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
+
+import com.konecta.employeeservice.entity.Employee;
 
 import java.util.List;
 

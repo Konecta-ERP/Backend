@@ -1,13 +1,14 @@
-package com.konecta.hrservice.controller;
+package com.konecta.employeeservice.controller;
 
-import com.konecta.hrservice.dto.CreateOrUpdateDepartmentDto;
-import com.konecta.hrservice.dto.DepartmentDto;
-import com.konecta.hrservice.service.DepartmentService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import com.konecta.employeeservice.dto.CreateOrUpdateDepartmentDto;
+import com.konecta.employeeservice.dto.DepartmentDto;
+import com.konecta.employeeservice.service.DepartmentService;
 
 import java.util.List;
 

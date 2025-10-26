@@ -1,9 +1,5 @@
-package com.konecta.hrservice.controller;
+package com.konecta.employeeservice.controller;
 
-import com.konecta.hrservice.dto.CreateEmployeeRequestDto;
-import com.konecta.hrservice.dto.EmployeeDetailsDto;
-import com.konecta.hrservice.dto.UpdateEmployeeRequestDto;
-import com.konecta.hrservice.service.EmployeeService;
 import jakarta.persistence.EntityNotFoundException;
 
 import java.util.List;
@@ -12,6 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import com.konecta.employeeservice.dto.CreateEmployeeRequestDto;
+import com.konecta.employeeservice.dto.EmployeeDetailsDto;
+import com.konecta.employeeservice.dto.UpdateEmployeeRequestDto;
+import com.konecta.employeeservice.service.EmployeeService;
 
 @RestController
 @RequestMapping("/employees")

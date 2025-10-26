@@ -1,15 +1,16 @@
-package com.konecta.hrservice.service;
+package com.konecta.employeeservice.service;
 
-import com.konecta.hrservice.dto.CreateOrUpdateDepartmentDto;
-import com.konecta.hrservice.dto.DepartmentDto;
-import com.konecta.hrservice.entity.Department;
-import com.konecta.hrservice.entity.Employee;
-import com.konecta.hrservice.repository.DepartmentRepository;
-import com.konecta.hrservice.repository.EmployeeRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.konecta.employeeservice.dto.CreateOrUpdateDepartmentDto;
+import com.konecta.employeeservice.dto.DepartmentDto;
+import com.konecta.employeeservice.entity.Department;
+import com.konecta.employeeservice.entity.Employee;
+import com.konecta.employeeservice.repository.DepartmentRepository;
+import com.konecta.employeeservice.repository.EmployeeRepository;
 
 import java.util.List;
 import java.util.stream.Collectors;

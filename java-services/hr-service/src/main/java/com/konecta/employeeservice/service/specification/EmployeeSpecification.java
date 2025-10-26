@@ -1,7 +1,9 @@
-package com.konecta.hrservice.service.specification;
+package com.konecta.employeeservice.service.specification;
 
-import com.konecta.hrservice.entity.Employee;
 import org.springframework.data.jpa.domain.Specification;
+
+import com.konecta.employeeservice.entity.Employee;
+
 import jakarta.persistence.criteria.Predicate;
 import java.util.ArrayList;
 import java.util.List;
