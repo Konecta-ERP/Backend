@@ -48,4 +48,7 @@ public class Employee {
 
   @OneToMany(mappedBy = "giver", cascade = CascadeType.ALL, orphanRemoval = true)
   private Set<PerformanceFeedback> givenFeedbacks;
+
+  @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+  private Set<LeaveRequest> leaveRequests;
 }
