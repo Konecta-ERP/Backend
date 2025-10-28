@@ -4,8 +4,8 @@ import com.konecta.employeeservice.dto.CreateFeedbackDto;
 import com.konecta.employeeservice.dto.CreateGoalDto;
 import com.konecta.employeeservice.dto.FeedbackDto;
 import com.konecta.employeeservice.dto.GoalDto;
+import com.konecta.employeeservice.dto.response.ApiResponse;
 import com.konecta.employeeservice.service.PerformanceService;
-import jakarta.persistence.EntityNotFoundException;
 
 import java.util.List;
 
@@ -25,51 +25,72 @@ public class PerformanceController {
   }
 
   @PostMapping("/employees/{id}/goals")
-  public ResponseEntity<GoalDto> assignGoalToEmployee(
+  public ResponseEntity<ApiResponse<GoalDto>> assignGoalToEmployee(
       @PathVariable Integer id,
       @RequestBody CreateGoalDto goalDto) {
 
     GoalDto newGoal = performanceService.assignGoal(id, goalDto);
-    return new ResponseEntity<>(newGoal, HttpStatus.CREATED);
+    ApiResponse<GoalDto> response = ApiResponse.success(
+        newGoal,
+        HttpStatus.CREATED.value(),
+        "Goal assigned.",
+        "Assigned goal with id " + newGoal.getId());
+    return new ResponseEntity<>(response, HttpStatus.CREATED);
   }
 
   @PostMapping("/employees/{id}/feedback")
-  public ResponseEntity<FeedbackDto> giveFeedbackToEmployee(
+  public ResponseEntity<ApiResponse<FeedbackDto>> giveFeedbackToEmployee(
       @PathVariable Integer id,
       @RequestBody CreateFeedbackDto feedbackDto) {
 
     FeedbackDto newFeedback = performanceService.giveFeedback(id, feedbackDto);
-    return new ResponseEntity<>(newFeedback, HttpStatus.CREATED);
+    ApiResponse<FeedbackDto> response = ApiResponse.success(
+        newFeedback,
+        HttpStatus.CREATED.value(),
+        "Feedback submitted.",
+        "Created feedback with id " + newFeedback.getId());
+    return new ResponseEntity<>(response, HttpStatus.CREATED);
   }
 
   @GetMapping("/employees/{id}/goals")
-  public ResponseEntity<List<GoalDto>> getEmployeeGoals(@PathVariable Integer id) {
+  public ResponseEntity<ApiResponse<List<GoalDto>>> getEmployeeGoals(@PathVariable Integer id) {
     List<GoalDto> goals = performanceService.getGoalsForEmployee(id);
-    return ResponseEntity.ok(goals);
+    ApiResponse<List<GoalDto>> response = ApiResponse.success(
+        goals,
+        HttpStatus.OK.value(),
+        "Goals retrieved.",
+        "Retrieved " + goals.size() + " goals for employee " + id);
+    return ResponseEntity.ok(response);
   }
 
   @GetMapping("/employees/{id}/feedback")
-  public ResponseEntity<List<FeedbackDto>> getEmployeeFeedback(@PathVariable Integer id) {
+  public ResponseEntity<ApiResponse<List<FeedbackDto>>> getEmployeeFeedback(@PathVariable Integer id) {
     List<FeedbackDto> feedbacks = performanceService.getFeedbackForEmployee(id);
-    return ResponseEntity.ok(feedbacks);
+    ApiResponse<List<FeedbackDto>> response = ApiResponse.success(
+        feedbacks,
+        HttpStatus.OK.value(),
+        "Feedback retrieved.",
+        "Retrieved " + feedbacks.size() + " feedback entries for employee " + id);
+    return ResponseEntity.ok(response);
   }
 
   @DeleteMapping("/goals/{id}")
-  public ResponseEntity<Void> deleteGoal(@PathVariable Integer id) {
+  public ResponseEntity<ApiResponse<Object>> deleteGoal(@PathVariable Integer id) {
     performanceService.deleteGoal(id);
-    return ResponseEntity.noContent().build(); // Returns HTTP 204 No Content
+    ApiResponse<Object> response = ApiResponse.success(
+        HttpStatus.NO_CONTENT.value(),
+        "Goal deleted.",
+        "Goal " + id + " deleted.");
+    return ResponseEntity.ok(response);
   }
 
   @DeleteMapping("/feedback/{id}")
-  public ResponseEntity<Void> deleteFeedback(@PathVariable Integer id) {
+  public ResponseEntity<ApiResponse<Object>> deleteFeedback(@PathVariable Integer id) {
     performanceService.deleteFeedback(id);
-    return ResponseEntity.noContent().build(); // Returns HTTP 204 No Content
-  }
-
-  // --- EXCEPTION HANDLER ---
-  @ExceptionHandler(EntityNotFoundException.class)
-  @ResponseStatus(HttpStatus.NOT_FOUND)
-  public ResponseEntity<String> handleNotFound(EntityNotFoundException ex) {
-    return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    ApiResponse<Object> response = ApiResponse.success(
+        HttpStatus.NO_CONTENT.value(),
+        "Feedback deleted.",
+        "Feedback " + id + " deleted.");
+    return ResponseEntity.ok(response);
   }
 }

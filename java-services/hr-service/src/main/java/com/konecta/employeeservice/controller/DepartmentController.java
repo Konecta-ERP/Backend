@@ -1,6 +1,5 @@
 package com.konecta.employeeservice.controller;
 
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -8,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.konecta.employeeservice.dto.CreateOrUpdateDepartmentDto;
 import com.konecta.employeeservice.dto.DepartmentDto;
+import com.konecta.employeeservice.dto.response.ApiResponse;
 import com.konecta.employeeservice.service.DepartmentService;
 
 import java.util.List;
@@ -24,45 +24,57 @@ public class DepartmentController {
   }
 
   @PostMapping
-  public ResponseEntity<DepartmentDto> createDepartment(@RequestBody CreateOrUpdateDepartmentDto dto) {
+  public ResponseEntity<ApiResponse<DepartmentDto>> createDepartment(@RequestBody CreateOrUpdateDepartmentDto dto) {
     DepartmentDto newDepartment = departmentService.createDepartment(dto);
-    return new ResponseEntity<>(newDepartment, HttpStatus.CREATED);
+    ApiResponse<DepartmentDto> response = ApiResponse.success(
+        newDepartment,
+        HttpStatus.CREATED.value(),
+        "Department created.",
+        "Department created with id " + newDepartment.getId());
+    return new ResponseEntity<>(response, HttpStatus.CREATED);
   }
 
   @GetMapping
-  public ResponseEntity<List<DepartmentDto>> getAllDepartments() {
+  public ResponseEntity<ApiResponse<List<DepartmentDto>>> getAllDepartments() {
     List<DepartmentDto> departments = departmentService.getAllDepartments();
-    return ResponseEntity.ok(departments);
+    ApiResponse<List<DepartmentDto>> response = ApiResponse.success(
+        departments,
+        HttpStatus.OK.value(),
+        "Departments retrieved.",
+        "Retrieved " + departments.size() + " departments");
+    return ResponseEntity.ok(response);
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<DepartmentDto> getDepartmentById(@PathVariable Integer id) {
+  public ResponseEntity<ApiResponse<DepartmentDto>> getDepartmentById(@PathVariable Integer id) {
     DepartmentDto department = departmentService.getDepartmentById(id);
-    return ResponseEntity.ok(department);
+    ApiResponse<DepartmentDto> response = ApiResponse.success(
+        department,
+        HttpStatus.OK.value(),
+        "Department retrieved.",
+        "Retrieved department with id " + id);
+    return ResponseEntity.ok(response);
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<DepartmentDto> updateDepartment(@PathVariable Integer id,
+  public ResponseEntity<ApiResponse<DepartmentDto>> updateDepartment(@PathVariable Integer id,
       @RequestBody CreateOrUpdateDepartmentDto dto) {
     DepartmentDto updatedDepartment = departmentService.updateDepartment(id, dto);
-    return ResponseEntity.ok(updatedDepartment);
+    ApiResponse<DepartmentDto> response = ApiResponse.success(
+        updatedDepartment,
+        HttpStatus.OK.value(),
+        "Department updated.",
+        "Updated department " + id);
+    return ResponseEntity.ok(response);
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<Void> deleteDepartment(@PathVariable Integer id) {
+  public ResponseEntity<ApiResponse<Object>> deleteDepartment(@PathVariable Integer id) {
     departmentService.deleteDepartment(id);
-    return ResponseEntity.noContent().build(); // Returns HTTP 204 No Content
-  }
-
-  @ExceptionHandler(EntityNotFoundException.class)
-  @ResponseStatus(HttpStatus.NOT_FOUND)
-  public ResponseEntity<String> handleNotFound(EntityNotFoundException ex) {
-    return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
-  }
-
-  @ExceptionHandler(IllegalStateException.class)
-  @ResponseStatus(HttpStatus.CONFLICT)
-  public ResponseEntity<String> handleConflict(IllegalStateException ex) {
-    return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+    ApiResponse<Object> response = ApiResponse.success(
+        HttpStatus.NO_CONTENT.value(),
+        "Department deleted.",
+        "Department " + id + " deleted.");
+    return ResponseEntity.ok(response);
   }
 }

@@ -4,8 +4,8 @@ import com.konecta.employeeservice.dto.CreateLeaveRequestDto;
 import com.konecta.employeeservice.dto.LeaveBalanceDto;
 import com.konecta.employeeservice.dto.LeaveRequestDto;
 import com.konecta.employeeservice.dto.UpdateLeaveStatusDto;
+import com.konecta.employeeservice.dto.response.ApiResponse;
 import com.konecta.employeeservice.service.LeaveService;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,55 +24,78 @@ public class LeaveController {
   }
 
   @PostMapping("/employees/{employeeId}/leave-requests")
-  public ResponseEntity<LeaveRequestDto> submitLeaveRequest(
+  public ResponseEntity<ApiResponse<LeaveRequestDto>> submitLeaveRequest(
       @PathVariable Integer employeeId,
       @RequestBody CreateLeaveRequestDto dto) {
     LeaveRequestDto newRequest = leaveService.createLeaveRequest(employeeId, dto);
-    return new ResponseEntity<>(newRequest, HttpStatus.CREATED);
+
+    ApiResponse<LeaveRequestDto> response = ApiResponse.success(
+        newRequest,
+        HttpStatus.CREATED.value(),
+        "Leave request submitted successfully.",
+        "LeaveRequest created with id " + newRequest.getId());
+    return new ResponseEntity<>(response, HttpStatus.CREATED);
   }
 
   @PatchMapping("/leave-requests/{requestId}/status")
-  public ResponseEntity<LeaveRequestDto> updateLeaveRequestStatus(
+  public ResponseEntity<ApiResponse<LeaveRequestDto>> updateLeaveRequestStatus(
       @PathVariable Integer requestId,
       @RequestBody UpdateLeaveStatusDto dto) {
     LeaveRequestDto updatedRequest = leaveService.updateRequestStatus(requestId, dto);
-    return ResponseEntity.ok(updatedRequest);
+
+    ApiResponse<LeaveRequestDto> response = ApiResponse.success(
+        updatedRequest,
+        HttpStatus.OK.value(),
+        "Request status updated.",
+        "LeaveRequest " + requestId + " status updated to " + dto.getStatus());
+    return ResponseEntity.ok(response);
   }
 
   @GetMapping("/employees/{employeeId}/leave-balance")
-  public ResponseEntity<LeaveBalanceDto> getEmployeeLeaveBalance(@PathVariable Integer employeeId) {
+  public ResponseEntity<ApiResponse<LeaveBalanceDto>> getEmployeeLeaveBalance(@PathVariable Integer employeeId) {
     LeaveBalanceDto balance = leaveService.getLeaveBalance(employeeId);
-    return ResponseEntity.ok(balance);
+
+    ApiResponse<LeaveBalanceDto> response = ApiResponse.success(
+        balance,
+        HttpStatus.OK.value(),
+        "Leave balance retrieved.",
+        "Successfully retrieved leave balance for employee " + employeeId);
+    return ResponseEntity.ok(response);
   }
 
   @GetMapping("/employees/{employeeId}/leave-requests")
-  public ResponseEntity<List<LeaveRequestDto>> getLeaveRequestsForEmployee(@PathVariable Integer employeeId) {
+  public ResponseEntity<ApiResponse<List<LeaveRequestDto>>> getLeaveRequestsForEmployee(
+      @PathVariable Integer employeeId) {
     List<LeaveRequestDto> requests = leaveService.getRequestsForEmployee(employeeId);
-    return ResponseEntity.ok(requests);
+
+    ApiResponse<List<LeaveRequestDto>> response = ApiResponse.success(
+        requests,
+        HttpStatus.OK.value(),
+        "Leave requests retrieved.",
+        "Retrieved " + requests.size() + " requests for employee " + employeeId);
+    return ResponseEntity.ok(response);
   }
 
   @GetMapping("/leave-requests/{requestId}")
-  public ResponseEntity<LeaveRequestDto> getLeaveRequestById(@PathVariable Integer requestId) {
+  public ResponseEntity<ApiResponse<LeaveRequestDto>> getLeaveRequestById(@PathVariable Integer requestId) {
     LeaveRequestDto request = leaveService.getRequestById(requestId);
-    return ResponseEntity.ok(request);
+
+    ApiResponse<LeaveRequestDto> response = ApiResponse.success(
+        request,
+        HttpStatus.OK.value(),
+        "Leave request retrieved.",
+        "Successfully retrieved LeaveRequest " + requestId);
+    return ResponseEntity.ok(response);
   }
 
   @DeleteMapping("/leave-requests/{requestId}")
-  public ResponseEntity<Void> deleteLeaveRequest(@PathVariable Integer requestId) {
+  public ResponseEntity<ApiResponse<Object>> deleteLeaveRequest(@PathVariable Integer requestId) {
     leaveService.deleteLeaveRequest(requestId);
-    return ResponseEntity.noContent().build();
-  }
 
-  // === Exception Handlers ===
-  @ExceptionHandler(EntityNotFoundException.class)
-  @ResponseStatus(HttpStatus.NOT_FOUND)
-  public ResponseEntity<String> handleNotFound(EntityNotFoundException ex) {
-    return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
-  }
-
-  @ExceptionHandler(IllegalStateException.class)
-  @ResponseStatus(HttpStatus.BAD_REQUEST)
-  public ResponseEntity<String> handleBadRequest(IllegalStateException ex) {
-    return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    ApiResponse<Object> response = ApiResponse.success(
+        HttpStatus.NO_CONTENT.value(),
+        "Leave request deleted successfully.",
+        "LeaveRequest " + requestId + " was deleted.");
+    return ResponseEntity.ok(response);
   }
 }
